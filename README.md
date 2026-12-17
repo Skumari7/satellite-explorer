@@ -22,8 +22,7 @@ In early testing, the chatbot described softmax scores as real-world probabiliti
 ## How to run
 1. Open `satellite_explorer.ipynb` in Google Colab with a T4 GPU
 2. Add a Gemini API key to Colab Secrets as `GEMINI_API_KEY` and enable notebook access
-3. Run the first two cells (training, evaluation and classifier demo)
-4. For the chatbot, run the last cell (selects an available Gemini model), then the third cell (launches the chatbot)
+3. Run the cells in order
 
 ## Limitations and next steps
 - Single training run; report mean and variance over several seeds
