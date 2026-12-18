@@ -2,10 +2,15 @@
 
 Land-use classification of Sentinel-2 satellite images, with a Gemini chatbot that explains the classifier's predictions.
 
+**Live demo (classifier):** https://satellite-explorer-cvfyrr5ub4mhzjnfhv527u.streamlit.app/
+
+The live demo runs the classifier only. The chatbot runs in the Colab notebook.
+
 ## Method
 - **Dataset:** [EuroSAT](https://github.com/phelber/EuroSAT) RGB, 10 classes
 - **Model:** ImageNet-pretrained ResNet18, frozen backbone, trained linear head (Adam, lr 1e-3, 3 epochs)
-- **App:** Gradio interface; the top 3 predictions are passed to Gemini, which never sees the image itself
+- **Chatbot:** the top 3 predictions are passed to Gemini, which never sees the image itself
+- **Deployment:** Streamlit app (`app.py`) loads the pretrained ResNet18 and the trained head (`fc.pth`, ~22 KB)
 
 ## Results
 Test accuracy: **92.1%** (single run)
@@ -19,7 +24,12 @@ Test accuracy: **92.1%** (single run)
 ## Prompt design
 In early testing, the chatbot described softmax scores as real-world probabilities. The prompt was revised to treat them as uncalibrated scores and to state what extra data is needed for questions about flood risk or population. This was checked manually, not systematically evaluated.
 
-## How to run
+## Files
+- `satellite_explorer.ipynb`: training, evaluation, Gradio demo and Gemini chatbot (Google Colab)
+- `app.py`, `requirements.txt`, `fc.pth`: Streamlit app for the live demo
+- `confusion_matrix.png`: per-class test results
+
+## How to run the notebook
 1. Open `satellite_explorer.ipynb` in Google Colab with a T4 GPU
 2. Add a Gemini API key to Colab Secrets as `GEMINI_API_KEY` and enable notebook access
 3. Run the cells in order
@@ -27,5 +37,6 @@ In early testing, the chatbot described softmax scores as real-world probabiliti
 ## Limitations and next steps
 - Single training run; report mean and variance over several seeds
 - Scores are uncalibrated; try temperature scaling
-- Not tested outside EuroSAT; evaluate on Indian regions for domain shift
+- Not tested outside EuroSAT (64x64 Sentinel-2 patches, mostly Europe); evaluate on Indian regions for domain shift
 - Inspect River/Highway errors with Grad-CAM
+- Add the chatbot to the live demo with the API key stored as a secret
