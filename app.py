@@ -9,11 +9,12 @@ NAMES = ["Annual Crop", "Forest", "Herbaceous Vegetation", "Highway",
 
 @st.cache_resource
 def load():
-    model = models.resnet18()
+    weights = models.ResNet18_Weights.DEFAULT
+    model = models.resnet18(weights=weights)
     model.fc = torch.nn.Linear(model.fc.in_features, len(NAMES))
-    model.load_state_dict(torch.load("satellite_explorer.pth", map_location="cpu"))
+    model.fc.load_state_dict(torch.load("fc.pth", map_location="cpu"))
     model.eval()
-    return model, models.ResNet18_Weights.DEFAULT.transforms()
+    return model, weights.transforms()
 
 model, prep = load()
 
