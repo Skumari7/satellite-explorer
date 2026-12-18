@@ -2,15 +2,15 @@
 
 Land-use classification of Sentinel-2 satellite images, with a Gemini chatbot that explains the classifier's predictions.
 
-**Live demo (classifier):** https://satellite-explorer-cvfyrr5ub4mhzjnfhv527u.streamlit.app/
+**Live demo:** https://satellite-explorer-cvfyrr5ub4mhzjnfhv527u.streamlit.app/
 
-The live demo runs the classifier only. The chatbot runs in the Colab notebook.
+Upload a satellite image to get the top 3 land-use predictions, then ask questions about it. The demo limits each image to 5 questions, and the chatbot may be briefly unavailable when the free API quota is busy.
 
 ## Method
 - **Dataset:** [EuroSAT](https://github.com/phelber/EuroSAT) RGB, 10 classes
 - **Model:** ImageNet-pretrained ResNet18, frozen backbone, trained linear head (Adam, lr 1e-3, 3 epochs)
 - **Chatbot:** the top 3 predictions are passed to Gemini, which never sees the image itself
-- **Deployment:** Streamlit app (`app.py`) loads the pretrained ResNet18 and the trained head (`fc.pth`, ~22 KB)
+- **Deployment:** Streamlit app (`app.py`) loads the pretrained ResNet18 and the trained head (`fc.pth`, ~22 KB). The Gemini API key is stored as a Streamlit secret, not in the repository.
 
 ## Results
 Test accuracy: **92.1%** (single run)
@@ -37,6 +37,6 @@ In early testing, the chatbot described softmax scores as real-world probabiliti
 ## Limitations and next steps
 - Single training run; report mean and variance over several seeds
 - Scores are uncalibrated; try temperature scaling
+- The chatbot only sees the predicted labels, so it cannot answer questions about objects, counts or locations in the image
 - Not tested outside EuroSAT (64x64 Sentinel-2 patches, mostly Europe); evaluate on Indian regions for domain shift
 - Inspect River/Highway errors with Grad-CAM
-- Add the chatbot to the live demo with the API key stored as a secret
